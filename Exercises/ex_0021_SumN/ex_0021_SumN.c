@@ -9,11 +9,16 @@
 // TODO: implement ex_0021_SumN
 int ex_0021_SumN(int a, int b);
 
-int ex_0021_SumN(int a, int b){
+int ex_0021_SumN(int a, int b) {
     int tot = 0;
-    int borne = a - b + 1;
 
-    for(int i = 0; i < borne; ++i){
+    if (a > b) {
+        int trans = a;
+        a = b;
+        b = trans;
+    }
+
+    for (int i = a; i <= b; ++i) {
         tot += i;
     }
 
