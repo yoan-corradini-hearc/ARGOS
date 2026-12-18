@@ -29,4 +29,69 @@ void ex_0013_SecondOrderEquation(void)
   const char *any_real_solution_message = "Any real is solution of this equation.\n";
 
   // TODO: read coefficients a, b and c, then print the real solutions of the equation
+  int status = 0;
+  const int nbExpectedValues = 3;
+  double x = 0;
+  double y = 0;
+  double z = 0;
+  double res = 0;
+
+  do
+  {
+    printf("%s", usage_message);
+    printf("%s", input_message);
+    status = scanf("%lf %lf %lf", &x, &y, &z);
+
+    {
+      int c;
+      do
+      {
+        c = getchar();
+      } while (c != '\n' && c != EOF);
+    }
+  } while (status != nbExpectedValues && status != EOF);
+
+  res = (pow(y,2)-(4*x*z));
+
+  if (x == 0)
+  {
+    if (y == 0)
+    {
+      if (z == 0)
+      {
+        printf("%s", any_real_solution_message);
+      }
+      else
+      {
+        printf("%s", no_solution_message);
+      }
+    }
+    else
+    {
+      printf("%s", linear_solution_message);
+      printf("x = %.4lf\n", (-1 * z) / y);
+    }
+  }
+  else
+  {
+    res = (pow(y, 2) - (4 * x * z));
+
+    if (res > 0)
+    {
+      printf("%s", two_real_solutions_message);
+      printf("x1 = %.4lf\n", ((-1 * y) + sqrt(res)) / (2 * x));
+      printf("x2 = %.4lf\n", ((-1 * y) - sqrt(res)) / (2 * x));
+    }
+    else if (res == 0)
+    {
+      printf("%s", double_real_solution_message);
+      printf("x = %.4lf\n", (-1 * y) / (2 * x));
+    }
+    else
+    {
+      printf("%s", no_real_solution_message);
+    }
+  }
+
+  // Commentaire: je ne peux pas utiliser switch avec des double, switch s'utilise uniquement avec des int
 }
