@@ -10,7 +10,7 @@ double ex_0005_CelsiusToFahrenheit(double temperatureC)
 {
   double temperatureF = 0.;
 
-  // TODO: convert temperatureC to Fahrenheit and return it
+  temperatureF = 1.8*temperatureC+32;
 
   return temperatureF;
 }
